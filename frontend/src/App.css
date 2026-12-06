@@ -307,6 +307,17 @@
   gap: 17px;
 }
 
+.live-clock {
+  min-width: 96px;
+  color: #45495c;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-align: right;
+  white-space: nowrap;
+}
+
 .search-box {
   display: flex;
   width: 226px;
@@ -396,7 +407,7 @@
   gap: 7px;
   margin-bottom: 11px;
   color: #86899c;
-  font-size: 9px;
+  font-size: 1.25rem;
   font-weight: 700;
   letter-spacing: 0.09em;
 }
@@ -624,17 +635,17 @@
 
 .ipo-date {
   display: grid;
-  gap: 4px;
+  gap: 3px;
 }
 
 .ipo-date span {
   color: #a0a2b0;
-  font-size: 8px;
+  font-size: 12px;
 }
 
 .ipo-date strong {
   color: #65697c;
-  font-size: 8px;
+  font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -1659,6 +1670,10 @@ tbody tr:last-child td {
 @media (max-width: 520px) {
   .topbar {
     padding: 0 13px;
+  }
+
+  .live-clock {
+    display: none;
   }
 
   .breadcrumb > span,

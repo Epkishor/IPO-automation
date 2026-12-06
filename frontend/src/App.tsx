@@ -1,5 +1,5 @@
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import {
   LayoutDashboard,
   Users,
@@ -161,6 +161,7 @@ const initialAccounts: ManagedAccount[] = [
 
 function App() {
   const [activePage, setActivePage] = useState<Page>("Dashboard");
+  const [now, setNow] = useState(() => new Date());
   const [menuOpen, setMenuOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [search, setSearch] = useState("");
@@ -169,6 +170,24 @@ function App() {
   const [accountDialogOpen, setAccountDialogOpen] = useState(false);
   const [ipoStatusFilter, setIpoStatusFilter] = useState<IPOStatus | "All">("All");
   const [applicationStatusFilter, setApplicationStatusFilter] = useState<ApplicationStatus | "All">("All");
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(new Date()), 1000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const dateLabel = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Kathmandu",
+    month: "long",
+    day: "2-digit",
+    year: "numeric",
+  }).format(now).toUpperCase();
+  const liveTime = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Kathmandu",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: true,
+  }).format(now);
   const activeAccountCount = accounts.filter((account) => account.status === "Active").length;
   const pendingAccountCount = accounts.filter((account) => account.status === "Pending").length;
   const inactiveAccountCount = accounts.filter((account) => account.status === "Inactive").length;
@@ -361,6 +380,9 @@ function App() {
           </div>
 
           <div className="topbar-actions">
+            <time className="live-clock" dateTime={now.toISOString()}>
+              {liveTime}
+            </time>
             <div className="search-box">
               <Search size={17} />
               <input
@@ -383,7 +405,7 @@ function App() {
             <div>
               <div className="date-label">
                 <CalendarDays size={14} />
-                DECEMBER 2026
+                {dateLabel}
               </div>
               <h1>{activePage === "Dashboard" ? "Dashboard Overview" : activePage}</h1>
               <p>{pageDescriptions[activePage]}</p>
