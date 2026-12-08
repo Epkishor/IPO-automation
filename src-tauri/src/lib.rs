@@ -1,3 +1,6 @@
+pub mod crypto;
+pub mod database;
+
 #[tauri::command]
 fn greet(name: String) -> String {
     format!("Hello, {name}! Your IPO Automation desktop app is connected to Rust.")
